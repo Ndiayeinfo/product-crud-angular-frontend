@@ -1,0 +1,332 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ProductService } from '../../services/product.service';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-add',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  template: `
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Ajouter un Nouveau Produit</h2>
+        <a routerLink="/products" class="btn-back">← Retour à la liste</a>
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+        <div class="form-group">
+          <label for="productName">Nom du Produit <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="productName" 
+            formControlName="productName"
+            class="form-control"
+            [class.error]="isFieldInvalid('productName')"
+            placeholder="Ex: Laptop Dell XPS 15"
+          />
+          <div *ngIf="isFieldInvalid('productName')" class="error-message">
+            Le nom du produit est requis
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productPrice">Prix <span class="required">*</span></label>
+            <input 
+              type="number" 
+              id="productPrice" 
+              formControlName="productPrice"
+              class="form-control"
+              [class.error]="isFieldInvalid('productPrice')"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+            />
+            <div *ngIf="isFieldInvalid('productPrice')" class="error-message">
+              Le prix est requis et doit être supérieur à 0
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="productCategory">Catégorie <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="productCategory" 
+              formControlName="productCategory"
+              class="form-control"
+              [class.error]="isFieldInvalid('productCategory')"
+              placeholder="Ex: Informatique"
+            />
+            <div *ngIf="isFieldInvalid('productCategory')" class="error-message">
+              La catégorie est requise
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productDescription">Description</label>
+          <textarea 
+            id="productDescription" 
+            formControlName="productDescription"
+            class="form-control"
+            rows="4"
+            placeholder="Description détaillée du produit..."
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dateTime">Date et Heure</label>
+            <input 
+              type="datetime-local" 
+              id="dateTime" 
+              formControlName="dateTime"
+              class="form-control"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                formControlName="isExpire"
+                class="checkbox-input"
+              />
+              <span>Produit périssable</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" routerLink="/products" class="btn btn-cancel">
+            Annuler
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-submit"
+            [disabled]="productForm.invalid || submitting"
+          >
+            <span *ngIf="!submitting">✅ Ajouter le Produit</span>
+            <span *ngIf="submitting">⏳ Ajout en cours...</span>
+          </button>
+        </div>
+
+        <div *ngIf="error" class="error-message global-error">
+          ❌ {{ error }}
+        </div>
+      </form>
+    </div>
+  `,
+  styles: [`
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .form-header h2 {
+      margin: 0;
+      color: #2d3748;
+    }
+    .btn-back {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .btn-back:hover {
+      color: #764ba2;
+    }
+    .product-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .form-group label {
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 0.9rem;
+    }
+    .required {
+      color: #e53e3e;
+    }
+    .form-control {
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    .form-control.error {
+      border-color: #e53e3e;
+    }
+    textarea.form-control {
+      resize: vertical;
+      font-family: inherit;
+    }
+    .error-message {
+      color: #e53e3e;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+    .global-error {
+      padding: 1rem;
+      background-color: #fee;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+    }
+    .checkbox-input {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1rem;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-cancel {
+      background-color: #e2e8f0;
+      color: #4a5568;
+    }
+    .btn-cancel:hover:not(:disabled) {
+      background-color: #cbd5e0;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  `]
+})
+export class ProductAddComponent {
+  productForm: FormGroup;
+  submitting = false;
+  error: string | null = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private productService: ProductService,
+    private router: Router
+  ) {
+    this.productForm = this.fb.group({
+      productName: ['', [Validators.required]],
+      productPrice: [0, [Validators.required, Validators.min(0.01)]],
+      productDescription: [''],
+      productCategory: ['', [Validators.required]],
+      isExpire: [false],
+      dateTime: [this.getCurrentDateTime()]
+    });
+  }
+
+  getCurrentDateTime(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.productForm.get(fieldName);
+    return !!(field && field.invalid && (field.dirty || field.touched));
+  }
+
+  onSubmit(): void {
+    if (this.productForm.valid) {
+      this.submitting = true;
+      this.error = null;
+
+      const formValue = this.productForm.value;
+      const product: Product = {
+        productId: 0,
+        productName: formValue.productName,
+        productPrice: formValue.productPrice,
+        productDescription: formValue.productDescription || '',
+        productCategory: formValue.productCategory,
+        isExpire: formValue.isExpire || false,
+        dateTime: formValue.dateTime ? new Date(formValue.dateTime).toISOString() : new Date().toISOString()
+      };
+
+      this.productService.addProduct(product).subscribe({
+        next: (response) => {
+          // L'opération a réussi, rediriger vers la liste
+          this.router.navigate(['/products']);
+        },
+        error: (err) => {
+          // Gérer les erreurs avec un message plus spécifique
+          if (err.message) {
+            this.error = err.message;
+          } else {
+            this.error = 'Erreur lors de l\'ajout du produit. Vérifiez que l\'API est démarrée et que CORS est configuré.';
+          }
+          this.submitting = false;
+          console.error('Error adding product:', err);
+        }
+      });
+    } else {
+      this.productForm.markAllAsTouched();
+    }
+  }
+}

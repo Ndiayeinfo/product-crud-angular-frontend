@@ -1,0 +1,122 @@
+EXEMPLES DE PRODUITS POUR LE FORMULAIRE
+========================================
+
+PRODUIT 1 - Smartphone
+-----------------------
+Nom: Samsung Galaxy S24
+Prix: 899
+Catégorie: Téléphonie
+Description: Smartphone Android avec écran AMOLED 6.2 pouces, 128GB
+Périssable: Non
+
+PRODUIT 2 - Ordinateur
+----------------------
+Nom: Laptop Dell XPS 15
+Prix: 1299
+Catégorie: Informatique
+Description: Ordinateur portable i7, 16GB RAM, 512GB SSD, écran 15 pouces
+Périssable: Non
+
+PRODUIT 3 - Casque Audio
+------------------------
+Nom: Casque audio Sony WH-1000XM5
+Prix: 399
+Catégorie: Audio
+Description: Casque sans fil avec réduction de bruit active, autonomie 30h
+Périssable: Non
+
+PRODUIT 4 - Souris
+------------------
+Nom: Souris Logitech MX Master 3
+Prix: 99
+Catégorie: Accessoires informatiques
+Description: Souris sans fil ergonomique avec défilement ultra-rapide
+Périssable: Non
+
+PRODUIT 5 - Clavier
+-------------------
+Nom: Clavier mécanique RGB Corsair K70
+Prix: 149
+Catégorie: Accessoires informatiques
+Description: Clavier mécanique RGB, switches Cherry MX Red
+Périssable: Non
+
+PRODUIT 6 - Livre
+-----------------
+Nom: Clean Code - A Handbook of Agile Software Craftsmanship
+Prix: 45
+Catégorie: Livres
+Description: Livre de programmation sur les bonnes pratiques
+Périssable: Non
+
+PRODUIT 7 - Alimentaire (Périssable)
+------------------------------------
+Nom: Yaourt nature bio
+Prix: 2.50
+Catégorie: Alimentation
+Description: Yaourt nature bio, 4 pots de 125g
+Périssable: Oui
+
+PRODUIT 8 - Café
+----------------
+Nom: Café en grains arabica Colombie
+Prix: 12.99
+Catégorie: Alimentation
+Description: Café en grains arabica, origine Colombie, 500g
+Périssable: Oui
+
+PRODUIT 9 - Console de Jeu
+---------------------------
+Nom: Console PlayStation 5
+Prix: 499
+Catégorie: Jeux vidéo
+Description: Console de jeu nouvelle génération avec lecteur Blu-ray
+Périssable: Non
+
+PRODUIT 10 - Webcam
+-------------------
+Nom: Webcam Logitech C920 HD Pro
+Prix: 79
+Catégorie: Accessoires informatiques
+Description: Webcam Full HD 1080p, micro stéréo intégré
+Périssable: Non
+
+PRODUIT 11 - Enceinte
+---------------------
+Nom: Enceinte Bluetooth JBL Flip 6
+Prix: 129
+Catégorie: Audio
+Description: Enceinte portable étanche IPX7, autonomie 12h
+Périssable: Non
+
+PRODUIT 12 - Machine à Café
+--------------------------
+Nom: Machine à café Nespresso Vertuo
+Prix: 199
+Catégorie: Électroménager
+Description: Machine à café automatique, préparation en 20 secondes
+Périssable: Non
+
+PRODUIT 13 - Manette
+--------------------
+Nom: Manette Xbox Wireless Controller
+Prix: 59
+Catégorie: Jeux vidéo
+Description: Manette sans fil pour Xbox Series X/S et PC
+Périssable: Non
+
+PRODUIT 14 - Livre Design Patterns
+-----------------------------------
+Nom: Design Patterns: Elements of Reusable Object-Oriented Software
+Prix: 55
+Catégorie: Livres
+Description: Le livre de référence sur les design patterns
+Périssable: Non
+
+PRODUIT 15 - Pain de Mie
+-------------------------
+Nom: Pain de mie complet bio
+Prix: 3.20
+Catégorie: Alimentation
+Description: Pain de mie complet bio, 16 tranches
+Périssable: Oui
